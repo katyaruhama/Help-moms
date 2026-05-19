@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мамам рядом — помощь после родов</title>
+  <meta name="description" content="Мамам рядом — сайт, где мамы после родов могут попросить бытовую помощь, а соседи, друзья и волонтёры выбирают конкретные заявки: еда, уборка, стирка, покупки и короткая передышка." />
+  <meta property="og:title" content="Мамам рядом — помощь после родов" />
+  <meta property="og:description" content="Найдите, кому рядом нужна помощь с едой, уборкой, стиркой, покупками и заботой в первые недели после родов." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.pexels.com/photos/7919582/pexels-photo-7919582.jpeg?auto=compress&cs=tinysrgb&w=1600" />
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #61666f;
+      --paper: #ffffff;
+      --soft: #f6f2ec;
+      --mint: #dfeee5;
+      --green: #1f6b4f;
+      --green-strong: #0f4f39;
+      --coral: #d45d4c;
+      --yellow: #f3c34f;
+      --blue: #314c72;
+      --line: rgba(32, 33, 36, 0.13);
+      --shadow: 0 18px 44px rgba(32, 33, 36, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fffaf5;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 245, 0.88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      font-size: 19px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #4d535b;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-cta {
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: white;
+      background: var(--green);
+    }
+
+    .hero {
+      min-height: calc(100svh - 112px);
+      display: grid;
+      align-items: end;
+      position: relative;
+      isolation: isolate;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(18, 29, 26, 0.82), rgba(18, 29, 26, 0.58) 48%, rgba(18, 29, 26, 0.2)),
+        url("https://images.pexels.com/photos/7919582/pexels-photo-7919582.jpeg?auto=compress&cs=tinysrgb&w=1800") center / cover;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 82px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+      font-weight: 750;
+      margin-bottom: 22px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 8vw, 84px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin-bottom: 30px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(18px, 2vw, 22px);
+    }
+
+    .actions,
+    .form-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 820;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--coral);
+      box-shadow: 0 16px 28px rgba(212, 93, 76, 0.24);
+    }
+
+    .button-primary:hover {
+      background: #bd4e3f;
+    }
+
+    .button-secondary {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    .button-quiet {
+      color: var(--green-strong);
+      border-color: rgba(31, 107, 79, 0.18);
+      background: white;
+    }
+
+    .hero-strip {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(11, 22, 19, 0.68);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+    }
+
+    .metric {
+      min-height: 94px;
+      padding: 18px 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .metric:first-child {
+      border-left: 0;
+    }
+
+    .metric strong {
+      display: block;
+      color: white;
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+
+    .metric span {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+
+    .section-alt {
+      background: #eef5f1;
+    }
+
+    .section-dark {
+      color: white;
+      background: #17251f;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 36px;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      margin-bottom: 10px;
+      color: var(--coral);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .section-dark .kicker {
+      color: var(--yellow);
+    }
+
+    h2 {
+      max-width: 740px;
+      margin-bottom: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .section-copy {
+      max-width: 420px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .section-dark .section-copy,
+    .section-dark .card-text {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .steps,
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step,
+    .help-card,
+    .request-card,
+    .trust-card,
+    .form-panel,
+    .intro-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .step,
+    .trust-card {
+      padding: 24px;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 50%;
+      color: white;
+      background: var(--blue);
+      font-weight: 900;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .card-text {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .help-card {
+      overflow: hidden;
+    }
+
+    .help-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .help-card-content {
+      padding: 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--green-strong);
+      background: var(--mint);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .requests-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .request-aside {
+      position: sticky;
+      top: 92px;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--green);
+      box-shadow: var(--shadow);
+    }
+
+    .request-aside h2 {
+      margin-bottom: 16px;
+      color: white;
+    }
+
+    .request-aside p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 17px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .filter-button {
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      color: white;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      font-weight: 780;
+    }
+
+    .filter-button.is-active {
+      color: var(--green-strong);
+      background: white;
+    }
+
+    .request-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .request-card {
+      padding: 22px;
+    }
+
+    .request-card[hidden] {
+      display: none;
+    }
+
+    .request-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #79430f;
+      background: #fff0c2;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .request-meta {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .request-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #415264;
+      background: #eef1f4;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .trust-card {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: none;
+    }
+
+    .trust-card .tag {
+      color: #17251f;
+      background: var(--yellow);
+    }
+
+    .form-section {
+      padding: 78px 0 92px;
+      background: var(--soft);
+    }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .intro-panel,
+    .form-panel {
+      padding: 28px;
+    }
+
+    .intro-panel {
+      background: white;
+    }
+
+    .intro-panel p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #34383e;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(32, 33, 36, 0.18);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      color: var(--ink);
+      background: white;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(31, 107, 79, 0.7);
+      box-shadow: 0 0 0 4px rgba(31, 107, 79, 0.12);
+    }
+
+    .form-hint,
+    .form-result {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-result {
+      min-height: 20px;
+      margin: 0;
+      color: var(--green-strong);
+      font-weight: 750;
+    }
+
+    .footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      color: #69707a;
+      background: white;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .credits {
+      max-width: 660px;
+    }
+
+    @media (max-width: 980px) {
+      .section-head,
+      .requests-layout,
+      .form-layout {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .section-copy {
+        margin-top: 14px;
+      }
+
+      .steps,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .help-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .request-aside {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 9px 12px;
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: calc(100svh - 96px);
+        background-position: 58% center;
+      }
+
+      .hero-content {
+        padding: 64px 0 38px;
+      }
+
+      .hero-strip-inner,
+      .field-grid,
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        min-height: auto;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .metric:first-child {
+        border-top: 0;
+      }
+
+      .section,
+      .form-section {
+        padding: 56px 0;
+      }
+
+      .request-top {
+        display: block;
+      }
+
+      .status {
+        display: inline-flex;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Мамам рядом">
+        <span class="brand-mark">М</span>
+        <span>Мамам рядом</span>
+      </a>
+      <nav class="nav-links" aria-label="Главное меню">
+        <a href="#how">Как работает</a>
+        <a href="#help">Чем помочь</a>
+        <a href="#requests">Заявки</a>
+        <a class="nav-cta" href="#form">Оставить заявку</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Мамам рядом">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Первые недели после родов становятся легче, когда рядом есть люди</div>
+          <h1>Мамам рядом</h1>
+          <p class="lead">Сайт помогает мамам после родов попросить конкретную бытовую помощь, а тем, кто хочет поддержать, увидеть понятные заявки рядом: приготовить еду, убрать, постирать, купить продукты или дать маме короткую передышку.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#form">Мне нужна помощь</a>
+            <a class="button button-secondary" href="#requests">Хочу помочь</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-strip" aria-label="Коротко о сервисе">
+        <div class="container hero-strip-inner">
+          <div class="metric"><strong>1 дело</strong><span>помощник берёт только то, что реально может сделать</span></div>
+          <div class="metric"><strong>2 часа</strong><span>часто достаточно, чтобы дома стало спокойнее</span></div>
+          <div class="metric"><strong>0 стыда</strong><span>просить поддержки после родов нормально</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Как работает</div>
+            <h2>Простая помощь без неловкости и лишних обещаний</h2>
+          </div>
+          <p class="section-copy">Никому не нужно спасать весь быт семьи на месяц. Можно выбрать одно понятное дело, согласовать время и сделать его бережно.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Мама оставляет запрос</h3>
+            <p class="card-text">Указывает район, удобное время и тип помощи: еда, уборка, стирка, аптека, продукты или другое бытовое дело.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Помощник выбирает задачу</h3>
+            <p class="card-text">Видит только нужные детали и берёт заявку, которую может выполнить без перегруза и долгих переписок.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Координатор связывает людей</h3>
+            <p class="card-text">Контакты и точный адрес не публикуются. Их передают только после подтверждения заявки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="help">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Чем помочь</div>
+            <h2>Обычные дела, которые после родов становятся большими</h2>
+          </div>
+          <p class="section-copy">Суп, чистая кухня, разобранная стирка или пакет продуктов иногда меняют весь день семьи.</p>
+        </div>
+        <div class="help-grid">
+          <article class="help-card">
+            <img src="https://images.pexels.com/photos/8507651/pexels-photo-8507651.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Домашняя еда на кухне" loading="lazy" />
+            <div class="help-card-content">
+              <span class="tag">еда</span>
+              <h3>Приготовить еду</h3>
+              <p class="card-text">Суп, простые блюда, заготовки на пару дней, аккуратная передача у двери.</p>
+            </div>
+          </article>
+          <article class="help-card">
+            <img src="https://images.pexels.com/photos/10568269/pexels-photo-10568269.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Лёгкая уборка дома" loading="lazy" />
+            <div class="help-card-content">
+              <span class="tag">уборка</span>
+              <h3>Навести порядок</h3>
+              <p class="card-text">Кухня, пол, ванная, мусор, поверхности вокруг кроватки, без тяжёлых вещей.</p>
+            </div>
+          </article>
+          <article class="help-card">
+            <img src="https://images.pexels.com/photos/7678205/pexels-photo-7678205.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Стирка детских вещей" loading="lazy" />
+            <div class="help-card-content">
+              <span class="tag">стирка</span>
+              <h3>Разобрать бельё</h3>
+              <p class="card-text">Развесить, сложить детские вещи, забрать заказ из химчистки или прачечной.</p>
+            </div>
+          </article>
+          <article class="help-card">
+            <img src="https://images.pexels.com/photos/7282794/pexels-photo-7282794.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Пакеты с продуктами после покупки" loading="lazy" />
+            <div class="help-card-content">
+              <span class="tag">покупки</span>
+              <h3>Сходить в магазин</h3>
+              <p class="card-text">Продукты, аптека, подгузники, вода, доставка до двери или консьержа.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requests">
+      <div class="container requests-layout">
+        <aside class="request-aside">
+          <div class="kicker">Открытые заявки</div>
+          <h2>Выберите то, что можете сделать сегодня</h2>
+          <p>В реальном запуске здесь будут заявки из базы. На лендинге показаны примеры, чтобы сразу было понятно, как помощник выбирает задачу.</p>
+          <div class="filter-row" aria-label="Фильтры заявок">
+            <button class="filter-button is-active" type="button" data-filter="all">Все</button>
+            <button class="filter-button" type="button" data-filter="food">Еда</button>
+            <button class="filter-button" type="button" data-filter="cleaning">Уборка</button>
+            <button class="filter-button" type="button" data-filter="shopping">Покупки</button>
+          </div>
+        </aside>
+        <div class="request-list" aria-live="polite">
+          <article class="request-card" data-kind="food">
+            <div class="request-top">
+              <h3>Еда на два дня после выписки</h3>
+              <span class="status">свободно</span>
+            </div>
+            <div class="request-meta">Мама с новорождённым · 2 недели после родов · район передаст координатор</div>
+            <p class="card-text">Нужны простые блюда без острого: суп, каша, запечённые овощи. Можно передать у двери.</p>
+            <div class="request-footer">
+              <span class="pill">1-2 часа</span>
+              <span class="pill">без визита в квартиру</span>
+            </div>
+          </article>
+          <article class="request-card" data-kind="cleaning">
+            <div class="request-top">
+              <h3>Лёгкая уборка кухни и пола</h3>
+              <span class="status">свободно</span>
+            </div>
+            <div class="request-meta">После кесарева · нужно 1-1,5 часа · вечер буднего дня</div>
+            <p class="card-text">Протереть поверхности, вынести мусор, помыть пол. Без перестановок и тяжёлых предметов.</p>
+            <div class="request-footer">
+              <span class="pill">уборка</span>
+              <span class="pill">после 18:00</span>
+            </div>
+          </article>
+          <article class="request-card" data-kind="shopping">
+            <div class="request-top">
+              <h3>Забрать заказ из аптеки</h3>
+              <span class="status">сегодня</span>
+            </div>
+            <div class="request-meta">Мама дома одна · ближайшее время после 18:00</div>
+            <p class="card-text">Нужно забрать оплаченный заказ и оставить у консьержа. Контакт передаст координатор.</p>
+            <div class="request-footer">
+              <span class="pill">аптека</span>
+              <span class="pill">30 минут</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Безопасность</div>
+            <h2 id="trust-title">Помощь должна быть бережной</h2>
+          </div>
+          <p class="section-copy">Проект закрывает бытовые задачи и не заменяет врача, няню, психолога или социальную службу.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <span class="tag">приватность</span>
+            <h3>Адрес не публикуется</h3>
+            <p class="card-text">В открытой заявке видны только район, тип помощи и удобное время.</p>
+          </article>
+          <article class="trust-card">
+            <span class="tag">границы</span>
+            <h3>Задача описана заранее</h3>
+            <p class="card-text">Помощник знает, что сделать, сколько времени это займёт и где заканчивается просьба.</p>
+          </article>
+          <article class="trust-card">
+            <span class="tag">уважение</span>
+            <h3>Без оценки и советов</h3>
+            <p class="card-text">Главное правило: помогать делом, не учить маму жить и не вторгаться в личное.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="form">
+      <div class="container form-layout">
+        <div class="intro-panel">
+          <div class="kicker">Заявка</div>
+          <h2>Расскажите, что нужно</h2>
+          <p>Страница готова для GitHub Pages. Форма работает как безопасный MVP: после заполнения она открывает черновик письма, а данные никуда не отправляются автоматически.</p>
+          <p><strong>Важно:</strong> в описании не нужно писать полный адрес. Достаточно района, удобного времени и контакта для связи.</p>
+        </div>
+        <div class="form-panel">
+          <form id="helpForm">
+            <div class="field-grid">
+              <label>
+                Я хочу
+                <select id="role" required>
+                  <option value="получить помощь">получить помощь</option>
+                  <option value="помочь маме">помочь маме</option>
+                  <option value="стать координатором">стать координатором</option>
+                </select>
+              </label>
+              <label>
+                Имя
+                <input id="name" type="text" placeholder="Например, Анна" required />
+              </label>
+            </div>
+            <div class="field-grid">
+              <label>
+                Район / город
+                <input id="district" type="text" placeholder="Например, Северный район" required />
+              </label>
+              <label>
+                Тип помощи
+                <select id="kind" required>
+                  <option value="еда">еда</option>
+                  <option value="уборка">уборка</option>
+                  <option value="стирка">стирка</option>
+                  <option value="покупки / аптека">покупки / аптека</option>
+                  <option value="другое">другое</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Что важно знать
+              <textarea id="message" placeholder="Коротко опишите задачу, удобное время и ограничения. Полный адрес здесь писать не нужно." required></textarea>
+            </label>
+            <label>
+              Контакт для связи
+              <input id="contact" type="text" placeholder="Телефон, Telegram или email" required />
+            </label>
+            <p class="form-hint">Перед публикацией замените email в коде на адрес проекта. Сейчас используется hello@example.com.</p>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Подготовить заявку</button>
+              <a class="button button-quiet" href="mailto:hello@example.com?subject=Хочу помочь маме">Написать напрямую</a>
+            </div>
+            <p class="form-result" id="formResult" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Мамам рядом. Статичный MVP для GitHub Pages.</div>
+      <div class="credits">Фото: Pexels CDN. Использованы изображения для темы семьи, еды, уборки, стирки и покупок.</div>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const requestCards = document.querySelectorAll('[data-kind]');
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+        requestCards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.kind !== filter;
+        });
+      });
+    });
+
+    const form = document.getElementById('helpForm');
+    const result = document.getElementById('formResult');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const data = {
+        role: document.getElementById('role').value,
+        name: document.getElementById('name').value.trim(),
+        district: document.getElementById('district').value.trim(),
+        kind: document.getElementById('kind').value,
+        message: document.getElementById('message').value.trim(),
+        contact: document.getElementById('contact').value.trim()
+      };
+
+      const subject = `Заявка: ${data.role}`;
+      const body = [
+        `Я хочу: ${data.role}`,
+        `Имя: ${data.name}`,
+        `Район / город: ${data.district}`,
+        `Тип помощи: ${data.kind}`,
+        '',
+        'Что важно знать:',
+        data.message,
+        '',
+        `Контакт: ${data.contact}`
+      ].join('\n');
+
+      result.textContent = 'Черновик письма подготовлен. Проверьте его перед отправкой.';
+      window.location.href = `mailto:hello@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
