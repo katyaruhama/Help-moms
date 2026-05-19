@@ -215,6 +215,16 @@
       backdrop-filter: blur(8px);
     }
 
+    .button-primary-dark {
+      color: white;
+      background: var(--green);
+      box-shadow: 0 16px 28px rgba(31, 107, 79, 0.2);
+    }
+
+    .button-primary-dark:hover {
+      background: var(--green-strong);
+    }
+
     .button-quiet {
       color: var(--green-strong);
       border-color: rgba(31, 107, 79, 0.18);
@@ -310,8 +320,70 @@
       color: rgba(255, 255, 255, 0.75);
     }
 
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .audience-card {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .audience-card:first-child {
+      border-top: 6px solid var(--coral);
+    }
+
+    .audience-card:last-child {
+      border-top: 6px solid var(--green);
+    }
+
+    .audience-card p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 9px;
+      margin: 18px 0 24px;
+      padding: 0;
+      list-style: none;
+      color: #3e454d;
+    }
+
+    .mini-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .mini-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .audience-card:last-child .mini-list li::before {
+      background: var(--green);
+    }
+
     .steps,
-    .trust-grid {
+    .trust-grid,
+    .after-grid,
+    .quick-help-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
@@ -321,6 +393,9 @@
     .help-card,
     .request-card,
     .trust-card,
+    .after-card,
+    .quick-help-card,
+    .faq-item,
     .form-panel,
     .intro-panel {
       border: 1px solid var(--line);
@@ -330,7 +405,9 @@
     }
 
     .step,
-    .trust-card {
+    .trust-card,
+    .after-card,
+    .quick-help-card {
       padding: 24px;
     }
 
@@ -388,6 +465,14 @@
       background: var(--mint);
       font-size: 12px;
       font-weight: 850;
+    }
+
+    .quick-help-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green-strong);
+      font-size: 28px;
+      line-height: 1;
     }
 
     .requests-layout {
@@ -475,6 +560,30 @@
       font-size: 14px;
     }
 
+    .request-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+
+    .request-fact {
+      padding: 10px 11px;
+      border-radius: var(--radius);
+      background: #f6f8f7;
+      color: #3f4750;
+      font-size: 13px;
+    }
+
+    .request-fact strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--green-strong);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
     .request-footer {
       display: flex;
       flex-wrap: wrap;
@@ -501,6 +610,38 @@
     .trust-card .tag {
       color: #17251f;
       background: var(--yellow);
+    }
+
+    .after-card {
+      position: relative;
+    }
+
+    .after-card::before {
+      content: attr(data-step);
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: white;
+      background: var(--coral);
+      font-weight: 900;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 22px;
+      box-shadow: none;
+    }
+
+    .faq-item h3 {
+      font-size: 19px;
     }
 
     .form-section {
@@ -607,7 +748,8 @@
     @media (max-width: 980px) {
       .section-head,
       .requests-layout,
-      .form-layout {
+      .form-layout,
+      .faq-grid {
         grid-template-columns: 1fr;
         display: grid;
       }
@@ -617,7 +759,10 @@
       }
 
       .steps,
-      .trust-grid {
+      .trust-grid,
+      .after-grid,
+      .quick-help-grid,
+      .audience-grid {
         grid-template-columns: 1fr;
       }
 
@@ -655,7 +800,8 @@
 
       .hero-strip-inner,
       .field-grid,
-      .help-grid {
+      .help-grid,
+      .request-facts {
         grid-template-columns: 1fr;
       }
 
@@ -693,9 +839,11 @@
         <span>Мамам рядом</span>
       </a>
       <nav class="nav-links" aria-label="Главное меню">
+        <a href="#for-whom">Для кого</a>
         <a href="#how">Как работает</a>
         <a href="#help">Чем помочь</a>
         <a href="#requests">Заявки</a>
+        <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#form">Оставить заявку</a>
       </nav>
     </div>
@@ -707,10 +855,10 @@
         <div class="hero-content">
           <div class="eyebrow">Первые недели после родов становятся легче, когда рядом есть люди</div>
           <h1>Мамам рядом</h1>
-          <p class="lead">Сайт помогает мамам после родов попросить конкретную бытовую помощь, а тем, кто хочет поддержать, увидеть понятные заявки рядом: приготовить еду, убрать, постирать, купить продукты или дать маме короткую передышку.</p>
+          <p class="lead">Сервис соединяет мам после родов с людьми рядом, которые могут помочь с едой, уборкой, стиркой, аптекой, покупками и короткой передышкой.</p>
           <div class="actions">
-            <a class="button button-primary" href="#form">Мне нужна помощь</a>
-            <a class="button button-secondary" href="#requests">Хочу помочь</a>
+            <a class="button button-primary" href="#form" data-role-link="получить помощь">Я мама, мне нужна помощь</a>
+            <a class="button button-secondary" href="#requests">Я хочу помочь маме</a>
           </div>
         </div>
       </div>
@@ -723,36 +871,131 @@
       </div>
     </section>
 
-    <section class="section" id="how">
+    <section class="section" id="for-whom">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">Как работает</div>
-            <h2>Простая помощь без неловкости и лишних обещаний</h2>
+            <div class="kicker">Выберите свой путь</div>
+            <h2>Два понятных сценария: попросить помощь или взять одно дело</h2>
           </div>
-          <p class="section-copy">Никому не нужно спасать весь быт семьи на месяц. Можно выбрать одно понятное дело, согласовать время и сделать его бережно.</p>
+          <p class="section-copy">Выберите, что сейчас ближе: попросить поддержку для себя или помочь другой семье рядом.</p>
         </div>
-        <div class="steps">
-          <article class="step">
-            <div class="step-number">1</div>
-            <h3>Мама оставляет запрос</h3>
-            <p class="card-text">Указывает район, удобное время и тип помощи: еда, уборка, стирка, аптека, продукты или другое бытовое дело.</p>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <div>
+              <span class="tag">для мамы</span>
+              <h3>Если вы недавно родили</h3>
+              <p>Можно попросить не “помогите вообще”, а конкретное бытовое дело на сегодня или ближайшие дни.</p>
+              <ul class="mini-list">
+                <li>не нужно публиковать полный адрес</li>
+                <li>можно указать ограничения по еде, времени и визиту</li>
+                <li>координатор уточнит детали перед передачей контакта</li>
+              </ul>
+            </div>
+            <a class="button button-primary" href="#form" data-role-link="получить помощь">Оставить просьбу</a>
           </article>
-          <article class="step">
-            <div class="step-number">2</div>
-            <h3>Помощник выбирает задачу</h3>
-            <p class="card-text">Видит только нужные детали и берёт заявку, которую может выполнить без перегруза и долгих переписок.</p>
-          </article>
-          <article class="step">
-            <div class="step-number">3</div>
-            <h3>Координатор связывает людей</h3>
-            <p class="card-text">Контакты и точный адрес не публикуются. Их передают только после подтверждения заявки.</p>
+          <article class="audience-card">
+            <div>
+              <span class="tag">для помощника</span>
+              <h3>Если вы хотите поддержать</h3>
+              <p>Выберите задачу, которую действительно можете сделать: без обещаний на месяц и без сложной переписки.</p>
+              <ul class="mini-list">
+                <li>видно, сколько времени займёт дело</li>
+                <li>можно помогать едой, покупками, уборкой или стиркой</li>
+                <li>контакт передаётся только после подтверждения</li>
+              </ul>
+            </div>
+            <a class="button button-primary-dark" href="#requests">Посмотреть заявки</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="help">
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Как работает</div>
+            <h2>После заявки всё идёт по спокойному маршруту</h2>
+          </div>
+          <p class="section-copy">Самое важное для мамы: понимать, что произойдёт дальше и кто увидит личные данные.</p>
+        </div>
+        <div class="after-grid">
+          <article class="after-card" data-step="1">
+            <h3>Мама пишет короткую просьбу</h3>
+            <p class="card-text">В заявке достаточно района, времени, типа помощи и контакта. Полный адрес не нужен на первом шаге.</p>
+          </article>
+          <article class="after-card" data-step="2">
+            <h3>Координатор уточняет детали</h3>
+            <p class="card-text">Проверяет, что задача бытовая, понятная и безопасная: что принести, когда прийти и какие есть ограничения.</p>
+          </article>
+          <article class="after-card" data-step="3">
+            <h3>Помощник берёт одно дело</h3>
+            <p class="card-text">Видит район, время и объём задачи. Контакты передаются только после подтверждения обеих сторон.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Если времени мало</div>
+            <h2>Помощь может быть небольшой, но очень конкретной</h2>
+          </div>
+          <p class="section-copy">Даже короткое дело может дать маме время поесть, принять душ или просто выдохнуть.</p>
+        </div>
+        <div class="quick-help-grid">
+          <article class="quick-help-card">
+            <strong>20 минут</strong>
+            <h3>Забрать заказ</h3>
+            <p class="card-text">Аптека, готовая доставка, вода или оплаченные продукты у пункта выдачи.</p>
+          </article>
+          <article class="quick-help-card">
+            <strong>40 минут</strong>
+            <h3>Купить нужное рядом</h3>
+            <p class="card-text">Подгузники, простые продукты, бытовая химия или смесь по списку.</p>
+          </article>
+          <article class="quick-help-card">
+            <strong>1-2 часа</strong>
+            <h3>Закрыть бытовую задачу</h3>
+            <p class="card-text">Суп, стирка, лёгкая уборка кухни, вынос мусора или помощь с вещами.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Как работает для помощника</div>
+            <h2>Не нужно брать на себя больше, чем можете</h2>
+          </div>
+          <p class="section-copy">Одна заявка — одно дело. Это делает поддержку устойчивой и не выматывает тех, кто помогает.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Выберите подходящую заявку</h3>
+            <p class="card-text">Смотрите тип помощи, примерное время, район и ограничения: без визита в квартиру, после 18:00, только передать у двери.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Оставьте контакт</h3>
+            <p class="card-text">Координатор связывается с вами и подтверждает, что задача всё ещё актуальна.</p>
+          </article>
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Сделайте согласованное дело</h3>
+            <p class="card-text">После подтверждения вы получаете нужные детали и делаете только то, о чём договорились.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="help">
       <div class="container">
         <div class="section-head">
           <div>
@@ -803,7 +1046,7 @@
         <aside class="request-aside">
           <div class="kicker">Открытые заявки</div>
           <h2>Выберите то, что можете сделать сегодня</h2>
-          <p>В реальном запуске здесь будут заявки из базы. На лендинге показаны примеры, чтобы сразу было понятно, как помощник выбирает задачу.</p>
+          <p>В карточке сразу видно, что нужно, где примерно, когда и сколько времени займёт помощь.</p>
           <div class="filter-row" aria-label="Фильтры заявок">
             <button class="filter-button is-active" type="button" data-filter="all">Все</button>
             <button class="filter-button" type="button" data-filter="food">Еда</button>
@@ -819,6 +1062,12 @@
             </div>
             <div class="request-meta">Мама с новорождённым · 2 недели после родов · район передаст координатор</div>
             <p class="card-text">Нужны простые блюда без острого: суп, каша, запечённые овощи. Можно передать у двери.</p>
+            <div class="request-facts">
+              <div class="request-fact"><strong>Где</strong>Северный район</div>
+              <div class="request-fact"><strong>Когда</strong>завтра до 18:00</div>
+              <div class="request-fact"><strong>Займёт</strong>1-2 часа</div>
+              <div class="request-fact"><strong>Контакт</strong>через координатора</div>
+            </div>
             <div class="request-footer">
               <span class="pill">1-2 часа</span>
               <span class="pill">без визита в квартиру</span>
@@ -831,6 +1080,12 @@
             </div>
             <div class="request-meta">После кесарева · нужно 1-1,5 часа · вечер буднего дня</div>
             <p class="card-text">Протереть поверхности, вынести мусор, помыть пол. Без перестановок и тяжёлых предметов.</p>
+            <div class="request-facts">
+              <div class="request-fact"><strong>Где</strong>центр города</div>
+              <div class="request-fact"><strong>Когда</strong>после 18:00</div>
+              <div class="request-fact"><strong>Займёт</strong>до 1,5 часа</div>
+              <div class="request-fact"><strong>Контакт</strong>после отклика</div>
+            </div>
             <div class="request-footer">
               <span class="pill">уборка</span>
               <span class="pill">после 18:00</span>
@@ -843,6 +1098,12 @@
             </div>
             <div class="request-meta">Мама дома одна · ближайшее время после 18:00</div>
             <p class="card-text">Нужно забрать оплаченный заказ и оставить у консьержа. Контакт передаст координатор.</p>
+            <div class="request-facts">
+              <div class="request-fact"><strong>Где</strong>аптека рядом с домом</div>
+              <div class="request-fact"><strong>Когда</strong>сегодня</div>
+              <div class="request-fact"><strong>Займёт</strong>около 30 минут</div>
+              <div class="request-fact"><strong>Контакт</strong>через координатора</div>
+            </div>
             <div class="request-footer">
               <span class="pill">аптека</span>
               <span class="pill">30 минут</span>
@@ -881,12 +1142,42 @@
       </div>
     </section>
 
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Важные вопросы</div>
+            <h2>Коротко о том, что может тревожить</h2>
+          </div>
+          <p class="section-copy">Чем меньше неопределённости, тем легче маме попросить поддержку, а помощнику — спокойно откликнуться.</p>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>Нужно ли писать полный адрес?</h3>
+            <p class="card-text">Нет. В заявке достаточно района или ближайшего ориентира. Точный адрес передаётся только после подтверждения.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Что делать, если нужна срочная медицинская помощь?</h3>
+            <p class="card-text">Этот проект не заменяет врача и экстренные службы. Если есть риск здоровью мамы или ребёнка, нужно обращаться за медицинской помощью.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Можно помочь, если у меня мало времени?</h3>
+            <p class="card-text">Да. Самые полезные дела часто короткие: забрать аптеку, купить продукты, вынести мусор или передать готовую еду.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Куда попадает заявка?</h3>
+            <p class="card-text">На первом этапе форма готовит письмо координатору. Позже заявки можно собирать через отдельную форму или личный кабинет.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="form-section" id="form">
       <div class="container form-layout">
         <div class="intro-panel">
           <div class="kicker">Заявка</div>
           <h2>Расскажите, что нужно</h2>
-          <p>Страница готова для GitHub Pages. Форма работает как безопасный MVP: после заполнения она открывает черновик письма, а данные никуда не отправляются автоматически.</p>
+          <p>После заполнения форма откроет черновик письма координатору. Данные никуда не отправляются автоматически, пока вы сами не отправите письмо.</p>
           <p><strong>Важно:</strong> в описании не нужно писать полный адрес. Достаточно района, удобного времени и контакта для связи.</p>
         </div>
         <div class="form-panel">
@@ -943,7 +1234,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 Мамам рядом. Статичный MVP для GitHub Pages.</div>
+      <div>© 2026 Мамам рядом. Помощь в быту после родов.</div>
       <div class="credits">Фото: Pexels CDN. Использованы изображения для темы семьи, еды, уборки, стирки и покупок.</div>
     </div>
   </footer>
@@ -965,6 +1256,14 @@
 
     const form = document.getElementById('helpForm');
     const result = document.getElementById('formResult');
+    const roleSelect = document.getElementById('role');
+    const roleLinks = document.querySelectorAll('[data-role-link]');
+
+    roleLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        roleSelect.value = link.dataset.roleLink;
+      });
+    });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
